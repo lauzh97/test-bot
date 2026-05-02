@@ -1,13 +1,14 @@
 const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
 const Ollama = require('ollama').Ollama;
 const storage = require('../ollama/storage');
+require('dotenv').config();
 
 // Ollama client setup
 const ollama = new Ollama({
-    host: 'http://localhost:11434'
+    host: process.env.OLLAMA_HOST
 });
 
-const agentModel = 'qwen3.5:4b'; // Specify the model you want to use (e.g., qwen3.5:4b, qwen2:7b, etc.)
+const agentModel = process.env.OLLAMA_MODEL; // Specify the model you want to use (e.g., qwen3.5:4b, qwen2:7b, etc.)
 
 // Conversation history storage (per user per channel)
 const conversations = new Map();

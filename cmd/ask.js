@@ -7,6 +7,8 @@ const ollama = new Ollama({
     host: 'http://localhost:11434'
 });
 
+const agentModel = 'qwen3.5:4b'; // Specify the model you want to use (e.g., qwen3.5:4b, qwen2:7b, etc.)
+
 // Conversation history storage (per user per channel)
 const conversations = new Map();
 
@@ -73,7 +75,7 @@ module.exports = {
                     You have access to the conversation history in this channel. 
                     Refer to previous messages when relevant. 
                     Keep responses concise and friendly. 
-                    You are using the qwen3.5:4b model. 
+                    You are using the ${agentModel} model. 
                     Users in this discord server usually plays honkai star rail, zenless zone zero, and genshin impact. 
                     They often ask about game tips, character builds, and lore. 
                     Use this context to provide better answers.`
@@ -89,7 +91,7 @@ module.exports = {
             
             // Call Ollama API
             const response = await ollama.chat({
-                model: 'qwen3.5:4b',
+                model: agentModel,
                 messages: messages,
                 stream: false
             });
@@ -107,7 +109,7 @@ module.exports = {
                 .setColor(0x00AE86) // Discord blurple
                 .setTitle('🤖 AI Response')
                 .setDescription(aiResponse)
-                .setFooter({ text: `Model: qwen3.5:4b | User: ${interaction.user.tag}` })
+                .setFooter({ text: `Model: ${agentModel} | User: ${interaction.user.tag}` })
                 .setTimestamp();
             
             // Check if response is too long for embed
